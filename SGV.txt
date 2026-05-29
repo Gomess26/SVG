@@ -1,0 +1,81 @@
+Foram adicionados novos padrões SVG generativos utilizando elementos vetoriais como linhas, polígonos e paths. Os novos padrões incluem:
+
+LINHAS DIAGONAIS:
+function generateDiagonalPattern(svg) {
+  for (let i = -100; i < 1000; i += 20) {
+    const line = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "line"
+    )
+
+    line.setAttribute("x1", i)
+    line.setAttribute("y1", 0)
+    line.setAttribute("x2", i + 300)
+    line.setAttribute("y2", 300)
+
+    line.setAttribute("stroke", "#ffffff22")
+    line.setAttribute("stroke-width", "2")
+
+    svg.appendChild(line)
+  }
+}
+
+
+MALHA HEXAGONAL:
+function generateHexPattern(svg) {
+  const size = 40
+
+  for (let y = 0; y < 600; y += size * 1.5) {
+    for (let x = 0; x < 800; x += size * 1.7) {
+
+      const polygon = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "polygon"
+      )
+
+      const points = `
+        ${x},${y}
+        ${x + 20},${y - 10}
+        ${x + 40},${y}
+        ${x + 40},${y + 20}
+        ${x + 20},${y + 30}
+        ${x},${y + 20}
+      `
+
+      polygon.setAttribute("points", points)
+      polygon.setAttribute("fill", "none")
+      polygon.setAttribute("stroke", "#00ffff33")
+
+      svg.appendChild(polygon)
+    }
+  }
+}
+
+ONDAS SENOIDAIS:
+function generateWavePattern(svg) {
+
+  for (let y = 50; y < 600; y += 40) {
+
+    let pathData = `M 0 ${y}`
+
+    for (let x = 0; x < 800; x += 40) {
+      const waveY = y + Math.sin(x * 0.02) * 20
+      pathData += ` L ${x} ${waveY}`
+    }
+
+    const path = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "path"
+    )
+
+    path.setAttribute("d", pathData)
+    path.setAttribute("fill", "none")
+    path.setAttribute("stroke", "#ff00ff33")
+    path.setAttribute("stroke-width", "2")
+
+    svg.appendChild(path)
+  }
+}
+
+
+O objetivo foi aumentar a variedade visual dos fundos gerados dinamicamente.
